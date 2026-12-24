@@ -1,13 +1,16 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Traffic Monitor: kecepatan internet di taskbar Windows</title>
-<meta name="description" content="Upload, download, CPU, RAM, dan GPU di taskbar Windows, dengan riwayat trafik. Satu file kecil, tanpa instalasi, gratis.">
-<meta property="og:title" content="Traffic Monitor: kecepatan internet di taskbar Windows">
-<meta property="og:description" content="Satu file kecil, tanpa instalasi, gratis.">
+<title>Traffic Monitor: internet speed in the Windows taskbar</title>
+<meta name="description" content="Upload, download, CPU, RAM, and GPU in the Windows taskbar, with traffic history. One small file, no installation, free.">
+<meta property="og:title" content="Traffic Monitor: internet speed in the Windows taskbar">
+<meta property="og:description" content="One small file, no installation, free.">
 <meta property="og:url" content="https://muhakbarcom.github.io/traffic-monitor/">
+<link rel="alternate" hreflang="en" href="https://muhakbarcom.github.io/traffic-monitor/">
+<link rel="alternate" hreflang="id" href="https://muhakbarcom.github.io/traffic-monitor/id/">
+<link rel="alternate" hreflang="x-default" href="https://muhakbarcom.github.io/traffic-monitor/">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <style>
@@ -71,65 +74,66 @@ code { font-family: Consolas, monospace; font-size: .95em; }
 </style>
 </head>
 <body>
-<nav class="wrap" aria-label="Utama">
+<nav class="wrap" aria-label="Main">
   <b>Traffic Monitor</b>
-  <div><a href="#pasang">Cara pasang</a><a href="https://github.com/muhakbarcom/traffic-monitor">GitHub</a></div>
+  <div><a href="id/" lang="id" hreflang="id">Indonesia</a><a href="#install">Install</a><a href="https://github.com/muhakbarcom/traffic-monitor">GitHub</a></div>
 </nav>
 <main>
   <div class="hero wrap">
-    <h1>Kecepatan internet di taskbar</h1>
-    <p>Upload dan download selalu kelihatan di samping jam. Gratis, satu file kecil, tanpa instalasi.</p>
+    <h1>Internet speed in your taskbar</h1>
+    <p>Upload and download, always visible next to the clock. Free, one small file, no installation.</p>
     <div class="actions">
-      <a class="button" href="https://github.com/muhakbarcom/traffic-monitor/releases/latest/download/traffic-monitor.exe">Download untuk Windows</a>
+      <a class="button" href="https://github.com/muhakbarcom/traffic-monitor/releases/latest/download/traffic-monitor.exe">Download for Windows</a>
     </div>
-    <div class="bar" role="img" aria-label="Contoh taskbar: upload 29.6 KB per detik, download 5.11 MB per detik, CPU 21 persen, RAM 58 persen, GPU 22 persen, suhu 46 derajat.">
+    <div class="bar" role="img" aria-label="Example taskbar: upload 29.6 KB per second, download 5.11 MB per second, CPU 21 percent, RAM 58 percent, GPU 22 percent, temperature 46 degrees.">
       <div>↑: 29.6 KB/s<br>↓: 5.11 MB/s</div>
       <div>CPU: 21 %<br>RAM: 58 %</div>
       <div class="extra">GPU: 22 %<br>Suhu: 46 °C</div>
-      <div class="clock extra">17.30<br>24/12/2026</div>
+      <div class="clock extra">5:30 PM<br>12/24/2026</div>
     </div>
   </div>
 
   <section class="wrap panel">
     <div>
-      <h2>Riwayat per hari, bulan, dan tahun</h2>
-      <p>Klik dua kali angkanya untuk melihat berapa banyak data yang sudah terpakai.</p>
-      <p>Pindah dari TrafficMonitor? Riwayat lamanya bisa diambil lewat menu klik kanan.</p>
+      <h2>History by day, month, and year</h2>
+      <p>Double-click the numbers to see how much data you have used.</p>
+      <p>Moving from TrafficMonitor? Bring your old history along from the right-click menu.</p>
     </div>
-    <img src="history.png" width="464" height="521" loading="lazy" alt="Jendela riwayat berisi upload, download, dan total setiap hari, dengan tab Harian, Bulanan, dan Tahunan. Datanya contoh.">
+    <img src="history.png" width="464" height="521" loading="lazy" alt="History window with upload, download, and total for each day, and tabs for daily, monthly, and yearly. Sample data.">
   </section>
 
   <section class="use">
     <div class="wrap">
-      <h2>Cara pakainya</h2>
+      <h2>How to use it</h2>
       <div class="gestures">
-        <div><h3>Sorot untuk detail</h3><p>Trafik hari ini, CPU, dan jumlah RAM yang terpakai.</p></div>
-        <div><h3>Klik kanan untuk pilihan</h3><p>Pilih adaptor jaringan, tampilkan CPU, RAM, atau GPU, dan nyalakan bareng Windows.</p></div>
-        <div><h3>GPU dan suhunya</h3><p>Untuk kartu NVIDIA, lewat driver yang sudah terpasang. Tidak perlu hak admin.</p></div>
-        <div><h3>Jendela melayang</h3><p>Kalau taskbar disembunyikan, angkanya bisa ditaruh di mana saja di layar.</p></div>
-        <div><h3>VPN tidak dihitung dobel</h3><p>Hanya adaptor fisik yang dijumlahkan, kecuali memilih adaptor lain.</p></div>
+        <div><h3>Hover for details</h3><p>Today's traffic, CPU, and the amount of RAM in use.</p></div>
+        <div><h3>Right-click for options</h3><p>Pick a network adapter, show CPU, RAM, or GPU, and start with Windows.</p></div>
+        <div><h3>GPU and its temperature</h3><p>For NVIDIA cards, through the driver you already have. No admin rights needed.</p></div>
+        <div><h3>Floating window</h3><p>If you hide the taskbar, put the numbers anywhere on the screen.</p></div>
+        <div><h3>VPN traffic counts once</h3><p>Only physical adapters are added up, unless you pick another one.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="wrap install" id="pasang">
-    <h2>Cara pasang</h2>
+  <section class="wrap install" id="install">
+    <h2>How to install</h2>
     <ol>
-      <li><h3>Pindahkan ke folder tersendiri</h3><p>Riwayat dan pilihan disimpan di sebelah filenya, jadi jangan dibiarkan di folder Downloads.</p></li>
-      <li><h3>Buka <code>traffic-monitor.exe</code></h3><p>Windows bisa menampilkan peringatan karena file ini belum ditandatangani. Pilih More info, lalu Run anyway. Kalau ragu, <a href="https://github.com/muhakbarcom/traffic-monitor">periksa kodenya</a> dulu.</p></li>
-      <li><h3>Nyalakan bareng Windows</h3><p>Klik kanan angkanya, lalu pilih Nyala bareng Windows.</p></li>
+      <li><h3>Move it to its own folder</h3><p>History and options are saved next to the file, so do not leave it in Downloads.</p></li>
+      <li><h3>Open <code>traffic-monitor.exe</code></h3><p>Windows may show a warning because the file is not signed. Choose More info, then Run anyway. If in doubt, <a href="https://github.com/muhakbarcom/traffic-monitor">check the code</a> first.</p></li>
+      <li><h3>Start it with Windows</h3><p>Right-click the numbers, then choose <span lang="id">Nyala bareng Windows</span>.</p></li>
     </ol>
   </section>
 
   <section class="wrap questions">
-    <h2>Yang perlu diketahui</h2>
-    <details><summary>Jalan di Windows berapa?</summary><p>Sudah dites di Windows 10 64-bit dengan taskbar mendatar. Di Windows 11 belum dites.</p></details>
-    <details><summary>Kenapa tidak ada suhu CPU?</summary><p>Membacanya butuh driver kernel dan hak admin. Aplikasi ini sengaja jalan tanpa keduanya.</p></details>
-    <details><summary>Apakah boros baterai?</summary><p>Tampilan GPU membuat kartu NVIDIA di laptop tidak bisa tidur, jadi itu mati sejak awal.</p></details>
-    <details><summary>Apakah datanya dikirim ke tempat lain?</summary><p>Tidak. Aplikasi ini hanya membaca penghitung milik Windows, dan riwayatnya disimpan di folder data di sebelah exe.</p></details>
-    <details><summary>Bagaimana cara menghapusnya?</summary><p>Klik kanan angkanya, matikan Nyala bareng Windows, lalu pilih Tutup Traffic Monitor. Setelah itu hapus foldernya.</p></details>
+    <h2>Good to know</h2>
+    <details><summary>Is the app in English?</summary><p>Not yet. Its menus are in Indonesian. The <a href="https://github.com/muhakbarcom/traffic-monitor#menu">README</a> explains every item.</p></details>
+    <details><summary>Which Windows versions work?</summary><p>Tested on 64-bit Windows 10 with a horizontal taskbar. Not tested on Windows 11 yet.</p></details>
+    <details><summary>Why is there no CPU temperature?</summary><p>Reading it takes a kernel driver and admin rights. This app runs without either on purpose.</p></details>
+    <details><summary>Does it drain the battery?</summary><p>Showing the GPU keeps the NVIDIA card of a laptop awake, so that is off by default.</p></details>
+    <details><summary>Is my data sent anywhere?</summary><p>No. The app only reads the counters Windows keeps, and saves the history in the data folder next to the exe.</p></details>
+    <details><summary>How do I remove it?</summary><p>Right-click the numbers, turn off <span lang="id">Nyala bareng Windows</span>, then choose <span lang="id">Tutup Traffic Monitor</span>. After that, delete the folder.</p></details>
   </section>
 </main>
-<footer><div class="wrap">Dibuat dengan Rust, terinspirasi dari <a href="https://github.com/zhongyang219/TrafficMonitor">TrafficMonitor</a>. <a href="https://github.com/muhakbarcom/traffic-monitor/issues">Laporkan masalah</a></div></footer>
+<footer><div class="wrap">Made with Rust, inspired by <a href="https://github.com/zhongyang219/TrafficMonitor">TrafficMonitor</a>. <a href="https://github.com/muhakbarcom/traffic-monitor/issues">Report a problem</a></div></footer>
 </body>
 </html>

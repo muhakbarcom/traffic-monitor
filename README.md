@@ -1,53 +1,62 @@
 # Traffic Monitor
 
-Kecepatan internet di taskbar Windows, dengan riwayat trafik per hari. Satu file exe kecil, tanpa instalasi. Dibuat dengan Rust dan Win32.
+Internet speed in the Windows taskbar, with traffic history per day. One small exe, no installation. Made with Rust and Win32.
 
-**[Download](https://github.com/muhakbarcom/traffic-monitor/releases/latest/download/traffic-monitor.exe)** · [Halaman web](https://muhakbarcom.github.io/traffic-monitor/)
+**[Download](https://github.com/muhakbarcom/traffic-monitor/releases/latest/download/traffic-monitor.exe)** · [Website](https://muhakbarcom.github.io/traffic-monitor/) · [Bahasa Indonesia](README.id.md)
 
-![Jendela riwayat dengan data contoh](docs/history.png)
+![History window with sample data](docs/history.png)
 
-Terinspirasi dari [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) (C++), ditulis ulang dari nol.
+Inspired by [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) (C++), rewritten from scratch.
 
-Dites di Windows 10 64-bit dengan taskbar mendatar. Kode untuk Windows 11 ada, tapi belum dites.
+Tested on 64-bit Windows 10 with a horizontal taskbar. There is code for Windows 11, but it is untested. The app itself is in Indonesian for now; see [Menu](#menu) for what each item means.
 
-## Pasang
+## Install
 
-Taruh `traffic-monitor.exe` di folder tersendiri, lalu jalankan. Riwayat dan pilihan disimpan di folder `data` di sebelah file itu.
+Put `traffic-monitor.exe` in its own folder and run it. History and options are saved in a `data` folder next to it. The file is not signed, so Windows may show a SmartScreen warning: choose **More info**, then **Run anyway**.
 
-## Cara pakai
+## Use
 
-- Sorot angkanya: trafik hari ini, CPU, dan RAM.
-- Klik dua kali, atau klik ikon tray: riwayat harian, bulanan, dan tahunan.
-- Klik kanan angkanya atau ikon tray: semua pilihan.
-  - **Adaptor jaringan**: Otomatis menjumlahkan semua adaptor fisik. Trafik VPN dan mesin virtual sudah lewat adaptor fisik, jadi tidak dihitung dua kali.
-  - **Tampil di taskbar** atau **sebagai jendela melayang**: yang melayang bisa digeser, dan sembunyi saat ada aplikasi layar penuh. Pakai ini kalau taskbar disembunyikan atau berdiri di sisi layar.
-  - **Tampilkan CPU dan RAM**.
-  - **Tampilkan GPU NVIDIA dan suhunya**: hanya muncul kalau driver NVIDIA terpasang, dan membaca kartu pertama. Di laptop, GPU-nya tidak bisa tidur selama ini nyala.
-  - **Ambil riwayat dari TrafficMonitor**: menyalin riwayat aplikasi aslinya. Kalau satu hari ada di keduanya, angka terbesar yang dipakai, jadi aman diulang. Data aslinya tidak diubah.
-  - **Nyala bareng Windows**: mati sejak awal. Kalau exe dipindah, nyalakan lagi dari tempat barunya.
+- Hover over the numbers: today's traffic, CPU, and RAM.
+- Double-click them, or click the tray icon: history by day, month, and year.
+- Right-click the numbers or the tray icon: the menu.
 
-Bisa jalan bareng TrafficMonitor asli, hanya ada sedikit ruang kosong di antaranya.
+## Menu
 
-## Belum ada
+| In the app | Meaning |
+| --- | --- |
+| **Riwayat trafik** | Traffic history. |
+| **Adaptor jaringan** | Network adapter. *Otomatis* adds up all physical adapters. VPN and virtual machine traffic already passes through those, so it is not counted twice. |
+| **Tampil di taskbar** | Show in the taskbar. |
+| **Tampil sebagai jendela melayang** | Show as a floating window. You can drag it, and it hides while an app is full screen. Use this if the taskbar is hidden or stands on the side of the screen. |
+| **Tampilkan CPU dan RAM** | Show CPU and RAM. |
+| **Tampilkan GPU NVIDIA dan suhunya** | Show NVIDIA GPU usage and temperature (*Suhu*). Only there if the NVIDIA driver is installed, and reads the first card. On a laptop, the GPU cannot sleep while this is on. |
+| **Ambil riwayat dari TrafficMonitor** | Import history from the original TrafficMonitor, if it is there. Where both have a day the larger numbers win, so repeating it is safe. The original data is not changed. |
+| **Nyala bareng Windows** | Start with Windows. Off by default. If you move the exe, turn it on again from the new place. |
+| **Task Manager** | Open Task Manager. |
+| **Tutup Traffic Monitor** | Close the app. |
 
-Suhu CPU (butuh driver kernel dan hak admin), GPU selain NVIDIA, disk, skin, plugin, dan peringatan batas trafik.
+It can run next to the original TrafficMonitor, with a small empty space between them.
+
+## Not included
+
+CPU temperature (takes a kernel driver and admin rights), GPUs other than NVIDIA, disks, skins, plugins, and traffic limit alerts.
 
 ## Build
 
-Butuh [Rust](https://rustup.rs) dengan toolchain MSVC.
+Needs [Rust](https://rustup.rs) with the MSVC toolchain.
 
 ```
 cargo test
-cargo test -- --ignored   # butuh TrafficMonitor asli dan kartu NVIDIA di PC ini
+cargo test -- --ignored   # needs the original TrafficMonitor and an NVIDIA card on this PC
 cargo build --release
 ```
 
-Hasilnya `target/release/traffic-monitor.exe`. Salin ke folder lain sebelum dipakai harian: `cargo clean` ikut menghapus folder `data` di sana.
+The result is `target/release/traffic-monitor.exe`. Copy it to another folder before daily use: `cargo clean` also deletes the `data` folder there.
 
-## Rilis
+## Release
 
-Naikkan `version` di `Cargo.toml`, jalankan `cargo build` supaya `Cargo.lock` ikut, commit, lalu push tag dengan versi yang sama, misalnya `v0.1.0`. GitHub Actions menjalankan test, membuat exe, dan menerbitkannya. Halaman web diambil dari folder `docs` di branch `main`.
+Raise `version` in `Cargo.toml`, run `cargo build` so `Cargo.lock` follows, commit, then push a tag with the same version, such as `v0.1.0`. GitHub Actions runs the tests, builds the exe, and publishes it. The website comes from the `docs` folder on `main`.
 
-## Isi kode
+## Code
 
-Di `src`: `main.rs` aplikasi, tray, dan menu, `view.rs` jendela angka, `taskbar.rs` tempat di taskbar, `net.rs` penghitung trafik, `history.rs` riwayat, `history_window.rs` jendela riwayat, `gpu.rs` GPU, `system.rs` CPU, RAM, dan tema, `settings.rs` pilihan, `startup.rs` nyala bareng Windows, `units.rs` satuan.
+In `src`: `main.rs` app, tray, and menu, `view.rs` the numbers, `taskbar.rs` the place in the taskbar, `net.rs` traffic counter, `history.rs` history, `history_window.rs` history window, `gpu.rs` GPU, `system.rs` CPU, RAM, and theme, `settings.rs` options, `startup.rs` starting with Windows, `units.rs` units.
