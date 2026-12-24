@@ -3,16 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Traffic Monitor: internet speed in the Windows taskbar</title>
-<meta name="description" content="Upload, download, CPU, RAM, and GPU in the Windows taskbar, with traffic history. One small file, no installation, free.">
-<meta property="og:title" content="Traffic Monitor: internet speed in the Windows taskbar">
-<meta property="og:description" content="One small file, no installation, free.">
+<title>Traffic Monitor: internet speed monitor for the Windows taskbar</title>
+<meta name="description" content="Free network speed monitor for Windows. See upload and download speed, CPU, RAM, and GPU in the taskbar, with data usage history. Portable, no installation.">
+<link rel="canonical" href="https://muhakbarcom.github.io/traffic-monitor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traffic Monitor">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Traffic Monitor: internet speed monitor for the Windows taskbar">
+<meta property="og:description" content="Free network speed monitor for Windows. See upload and download speed, CPU, RAM, and GPU in the taskbar, with data usage history. Portable, no installation.">
 <meta property="og:url" content="https://muhakbarcom.github.io/traffic-monitor/">
+<meta property="og:image" content="https://muhakbarcom.github.io/traffic-monitor/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Traffic Monitor in the Windows taskbar, showing upload, download, CPU, RAM, GPU, and temperature.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://muhakbarcom.github.io/traffic-monitor/">
 <link rel="alternate" hreflang="id" href="https://muhakbarcom.github.io/traffic-monitor/id/">
 <link rel="alternate" hreflang="x-default" href="https://muhakbarcom.github.io/traffic-monitor/">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%234cc36a' d='M8 2l8 11h-5v16H5V13H0z'/%3E%3Cpath fill='%233d9bf5' d='M24 30l8-11h-5V3h-6v16h-5z'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Traffic Monitor",
+ "description": "Free network speed monitor for Windows. See upload and download speed, CPU, RAM, and GPU in the taskbar, with data usage history. Portable, no installation.",
+ "url": "https://muhakbarcom.github.io/traffic-monitor/",
+ "image": "https://muhakbarcom.github.io/traffic-monitor/og.png",
+ "inLanguage": "en",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Windows 10",
+ "downloadUrl": "https://github.com/muhakbarcom/traffic-monitor/releases/latest/download/traffic-monitor.exe",
+ "license": "https://opensource.org/license/mit",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "muhakbarcom",
+  "url": "https://github.com/muhakbarcom"
+ },
+ "sameAs": "https://github.com/muhakbarcom/traffic-monitor"
+}
+</script>
 <style>
 /* Radius: buttons are pills, everything else 16px. */
 :root { --bg: #f6f8f7; --ink: #12201b; --soft: #4b5f57; --line: #d3ded9; --tint: #e8efec; --accent: #0f6b4a; --on-accent: #f4fffa; }
@@ -26,7 +62,7 @@ body { background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 "Segoe UI V
 a { color: var(--accent); text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 h1, h2 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-weight: 650; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
-h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); max-width: 13ch; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); max-width: 17ch; }
 h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); }
 h3 { font-size: 1.125rem; font-weight: 600; }
 p { color: var(--soft); max-width: 60ch; }
@@ -80,7 +116,7 @@ code { font-family: Consolas, monospace; font-size: .95em; }
 </nav>
 <main>
   <div class="hero wrap">
-    <h1>Internet speed in your taskbar</h1>
+    <h1>Internet speed monitor for the Windows taskbar</h1>
     <p>Upload and download, always visible next to the clock. Free, one small file, no installation.</p>
     <div class="actions">
       <a class="button" href="https://github.com/muhakbarcom/traffic-monitor/releases/latest/download/traffic-monitor.exe">Download for Windows</a>
