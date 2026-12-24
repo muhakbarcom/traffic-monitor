@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Monitor: kecepatan internet di taskbar Windows</title>
+<meta name="description" content="Upload, download, CPU, RAM, dan GPU di taskbar Windows, dengan riwayat trafik. Satu file kecil, tanpa instalasi, gratis.">
+<meta property="og:title" content="Traffic Monitor: kecepatan internet di taskbar Windows">
+<meta property="og:description" content="Satu file kecil, tanpa instalasi, gratis.">
+<meta property="og:url" content="https://muhakbarcom.github.io/traffic-monitor/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<style>
+/* Radius: buttons are pills, everything else 16px. */
+:root { --bg: #f6f8f7; --ink: #12201b; --soft: #4b5f57; --line: #d3ded9; --tint: #e8efec; --accent: #0f6b4a; --on-accent: #f4fffa; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1513; --ink: #e8f0ed; --soft: #a3b5ae; --line: #26332e; --tint: #161f1c; --accent: #6fd6a8; --on-accent: #06291b; }
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-weight: 650; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); max-width: 13ch; }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); }
+h3 { font-size: 1.125rem; font-weight: 600; }
+p { color: var(--soft); max-width: 60ch; }
+img { display: block; width: 100%; height: auto; }
+/* The right end of a Windows taskbar, drawn here so it stays sharp at any size. */
+.bar { display: flex; justify-content: flex-end; align-items: center; gap: clamp(1rem, 3vw, 2.25rem); margin-top: 3rem; padding: 1rem clamp(1rem, 3vw, 2rem); border-radius: 16px; background: #1b2838; color: #fff; font-size: clamp(.8rem, 2.2vw, 1.35rem); line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar .clock { text-align: right; opacity: .65; }
+nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+nav b { font-weight: 650; }
+nav div { display: flex; gap: 1.5rem; }
+.hero { padding: 3rem 0 5rem; }
+.hero p { margin: 1.25rem 0 1.75rem; font-size: 1.1875rem; max-width: 46ch; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.button { display: inline-block; padding: .85rem 1.6rem; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform .15s; }
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: translateY(1px); }
+.panel img { max-width: 464px; margin-inline: auto; border: 1px solid var(--line); border-radius: 16px; }
+section { padding: 5rem 0; }
+.panel { display: grid; grid-template-columns: 5fr 7fr; gap: 3.5rem; align-items: center; }
+.panel p { margin-top: 1rem; }
+.use { background: var(--tint); }
+.gestures { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.25rem 2.5rem; margin-top: 2.5rem; }
+.gestures div { grid-column: span 2; }
+.gestures div:nth-child(-n+2) { grid-column: span 3; }
+.gestures div:nth-child(-n+2) h3 { font-size: 1.5rem; letter-spacing: -.02em; }
+.install h2 { margin-bottom: 2.25rem; }
+ol { padding-left: 1.5rem; display: grid; gap: 1.5rem; }
+li::marker { color: var(--accent); font-weight: 650; }
+li { padding-left: .5rem; }
+.questions { border-top: 1px solid var(--line); }
+.questions h2 { margin-bottom: 1.75rem; }
+details { max-width: 760px; padding: .9rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { padding: .6rem 0 0 1.1rem; }
+footer { padding: 2.5rem 0; border-top: 1px solid var(--line); color: var(--soft); }
+code { font-family: Consolas, monospace; font-size: .95em; }
+@media (max-width: 767px) {
+  .panel, .gestures { grid-template-columns: 1fr; gap: 1.75rem; }
+  .gestures div, .gestures div:nth-child(-n+2) { grid-column: auto; }
+  .hero { padding: 1.75rem 0 3rem; }
+  .bar .extra { display: none; }
+  section { padding: 3.5rem 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="wrap" aria-label="Utama">
+  <b>Traffic Monitor</b>
+  <div><a href="#pasang">Cara pasang</a><a href="https://github.com/muhakbarcom/traffic-monitor">GitHub</a></div>
+</nav>
+<main>
+  <div class="hero wrap">
+    <h1>Kecepatan internet di taskbar</h1>
+    <p>Upload dan download selalu kelihatan di samping jam. Gratis, satu file kecil, tanpa instalasi.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/muhakbarcom/traffic-monitor/releases/latest/download/traffic-monitor.exe">Download untuk Windows</a>
+    </div>
+    <div class="bar" role="img" aria-label="Contoh taskbar: upload 29.6 KB per detik, download 5.11 MB per detik, CPU 21 persen, RAM 58 persen, GPU 22 persen, suhu 46 derajat.">
+      <div>↑: 29.6 KB/s<br>↓: 5.11 MB/s</div>
+      <div>CPU: 21 %<br>RAM: 58 %</div>
+      <div class="extra">GPU: 22 %<br>Suhu: 46 °C</div>
+      <div class="clock extra">17.30<br>24/12/2026</div>
+    </div>
+  </div>
+
+  <section class="wrap panel">
+    <div>
+      <h2>Riwayat per hari, bulan, dan tahun</h2>
+      <p>Klik dua kali angkanya untuk melihat berapa banyak data yang sudah terpakai.</p>
+      <p>Pindah dari TrafficMonitor? Riwayat lamanya bisa diambil lewat menu klik kanan.</p>
+    </div>
+    <img src="history.png" width="464" height="521" loading="lazy" alt="Jendela riwayat berisi upload, download, dan total setiap hari, dengan tab Harian, Bulanan, dan Tahunan. Datanya contoh.">
+  </section>
+
+  <section class="use">
+    <div class="wrap">
+      <h2>Cara pakainya</h2>
+      <div class="gestures">
+        <div><h3>Sorot untuk detail</h3><p>Trafik hari ini, CPU, dan jumlah RAM yang terpakai.</p></div>
+        <div><h3>Klik kanan untuk pilihan</h3><p>Pilih adaptor jaringan, tampilkan CPU, RAM, atau GPU, dan nyalakan bareng Windows.</p></div>
+        <div><h3>GPU dan suhunya</h3><p>Untuk kartu NVIDIA, lewat driver yang sudah terpasang. Tidak perlu hak admin.</p></div>
+        <div><h3>Jendela melayang</h3><p>Kalau taskbar disembunyikan, angkanya bisa ditaruh di mana saja di layar.</p></div>
+        <div><h3>VPN tidak dihitung dobel</h3><p>Hanya adaptor fisik yang dijumlahkan, kecuali memilih adaptor lain.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap install" id="pasang">
+    <h2>Cara pasang</h2>
+    <ol>
+      <li><h3>Pindahkan ke folder tersendiri</h3><p>Riwayat dan pilihan disimpan di sebelah filenya, jadi jangan dibiarkan di folder Downloads.</p></li>
+      <li><h3>Buka <code>traffic-monitor.exe</code></h3><p>Windows bisa menampilkan peringatan karena file ini belum ditandatangani. Pilih More info, lalu Run anyway. Kalau ragu, <a href="https://github.com/muhakbarcom/traffic-monitor">periksa kodenya</a> dulu.</p></li>
+      <li><h3>Nyalakan bareng Windows</h3><p>Klik kanan angkanya, lalu pilih Nyala bareng Windows.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap questions">
+    <h2>Yang perlu diketahui</h2>
+    <details><summary>Jalan di Windows berapa?</summary><p>Sudah dites di Windows 10 64-bit dengan taskbar mendatar. Di Windows 11 belum dites.</p></details>
+    <details><summary>Kenapa tidak ada suhu CPU?</summary><p>Membacanya butuh driver kernel dan hak admin. Aplikasi ini sengaja jalan tanpa keduanya.</p></details>
+    <details><summary>Apakah boros baterai?</summary><p>Tampilan GPU membuat kartu NVIDIA di laptop tidak bisa tidur, jadi itu mati sejak awal.</p></details>
+    <details><summary>Apakah datanya dikirim ke tempat lain?</summary><p>Tidak. Aplikasi ini hanya membaca penghitung milik Windows, dan riwayatnya disimpan di folder data di sebelah exe.</p></details>
+    <details><summary>Bagaimana cara menghapusnya?</summary><p>Klik kanan angkanya, matikan Nyala bareng Windows, lalu pilih Tutup Traffic Monitor. Setelah itu hapus foldernya.</p></details>
+  </section>
+</main>
+<footer><div class="wrap">Dibuat dengan Rust, terinspirasi dari <a href="https://github.com/zhongyang219/TrafficMonitor">TrafficMonitor</a>. <a href="https://github.com/muhakbarcom/traffic-monitor/issues">Laporkan masalah</a></div></footer>
+</body>
+</html>
