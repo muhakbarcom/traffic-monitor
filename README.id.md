@@ -1,14 +1,22 @@
-# Traffic Monitor
+# Traffic Monitor: pemantau kecepatan internet di taskbar Windows
 
-Kecepatan internet di taskbar Windows, dengan riwayat trafik per hari. Satu file exe kecil, tanpa instalasi. Dibuat dengan Rust dan Win32.
+Traffic Monitor adalah aplikasi gratis dan open source untuk melihat kecepatan internet di Windows. Upload dan download tampil langsung di taskbar, di samping jam, lengkap dengan riwayat pemakaian data. Satu file exe kecil, tanpa instalasi, dibuat dengan Rust dan Win32.
 
 **[Download](https://github.com/muhakbarcom/traffic-monitor/releases/latest/download/traffic-monitor.exe)** · [Halaman web](https://muhakbarcom.github.io/traffic-monitor/id/) · [English](README.md)
 
-![Jendela riwayat dengan data contoh](docs/id/history.png)
+![Jendela riwayat Traffic Monitor berisi pemakaian data harian: upload, download, dan total](docs/id/history.png)
+
+## Fitur
+
+- Kecepatan upload dan download di taskbar Windows, atau di jendela melayang.
+- Riwayat pemakaian data harian, bulanan, dan tahunan.
+- Pemakaian CPU dan RAM.
+- Pemakaian dan suhu GPU NVIDIA, tanpa hak admin.
+- Trafik semua adaptor fisik sekaligus, atau satu yang dipilih: Ethernet, Wi-Fi, atau VPN.
+- Portabel: satu exe sekitar 350 KB yang menyimpan datanya di foldernya sendiri.
+- Bahasa Indonesia dan Inggris, mengikuti bahasa tampilan Windows. Di Windows berbahasa lain, yang tampil bahasa Inggris.
 
 Terinspirasi dari [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) (C++), ditulis ulang dari nol.
-
-Tersedia dalam bahasa Indonesia dan Inggris, mengikuti bahasa tampilan Windows. Di Windows berbahasa lain, yang tampil bahasa Inggris.
 
 Dites di Windows 10 64-bit dengan taskbar mendatar. Kode untuk Windows 11 ada, tapi belum dites.
 
