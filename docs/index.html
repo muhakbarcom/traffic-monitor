@@ -88,7 +88,7 @@ code { font-family: Consolas, monospace; font-size: .95em; }
     <div class="bar" role="img" aria-label="Example taskbar: upload 29.6 KB per second, download 5.11 MB per second, CPU 21 percent, RAM 58 percent, GPU 22 percent, temperature 46 degrees.">
       <div>↑: 29.6 KB/s<br>↓: 5.11 MB/s</div>
       <div>CPU: 21 %<br>RAM: 58 %</div>
-      <div class="extra">GPU: 22 %<br>Suhu: 46 °C</div>
+      <div class="extra">GPU: 22 %<br>Temp: 46 °C</div>
       <div class="clock extra">5:30 PM<br>12/24/2026</div>
     </div>
   </div>
@@ -120,18 +120,18 @@ code { font-family: Consolas, monospace; font-size: .95em; }
     <ol>
       <li><h3>Move it to its own folder</h3><p>History and options are saved next to the file, so do not leave it in Downloads.</p></li>
       <li><h3>Open <code>traffic-monitor.exe</code></h3><p>Windows may show a warning because the file is not signed. Choose More info, then Run anyway. If in doubt, <a href="https://github.com/muhakbarcom/traffic-monitor">check the code</a> first.</p></li>
-      <li><h3>Start it with Windows</h3><p>Right-click the numbers, then choose <span lang="id">Nyala bareng Windows</span>.</p></li>
+      <li><h3>Start it with Windows</h3><p>Right-click the numbers, then choose Start with Windows.</p></li>
     </ol>
   </section>
 
   <section class="wrap questions">
     <h2>Good to know</h2>
-    <details><summary>Is the app in English?</summary><p>Not yet. Its menus are in Indonesian. The <a href="https://github.com/muhakbarcom/traffic-monitor#menu">README</a> explains every item.</p></details>
+    <details><summary>Which languages does it have?</summary><p>English and Indonesian. It follows the display language of Windows, and uses English for every other language.</p></details>
     <details><summary>Which Windows versions work?</summary><p>Tested on 64-bit Windows 10 with a horizontal taskbar. Not tested on Windows 11 yet.</p></details>
     <details><summary>Why is there no CPU temperature?</summary><p>Reading it takes a kernel driver and admin rights. This app runs without either on purpose.</p></details>
     <details><summary>Does it drain the battery?</summary><p>Showing the GPU keeps the NVIDIA card of a laptop awake, so that is off by default.</p></details>
     <details><summary>Is my data sent anywhere?</summary><p>No. The app only reads the counters Windows keeps, and saves the history in the data folder next to the exe.</p></details>
-    <details><summary>How do I remove it?</summary><p>Right-click the numbers, turn off <span lang="id">Nyala bareng Windows</span>, then choose <span lang="id">Tutup Traffic Monitor</span>. After that, delete the folder.</p></details>
+    <details><summary>How do I remove it?</summary><p>Right-click the numbers, turn off Start with Windows, then choose Close Traffic Monitor. After that, delete the folder.</p></details>
   </section>
 </main>
 <footer><div class="wrap">Made with Rust, inspired by <a href="https://github.com/zhongyang219/TrafficMonitor">TrafficMonitor</a>. <a href="https://github.com/muhakbarcom/traffic-monitor/issues">Report a problem</a></div></footer>

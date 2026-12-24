@@ -3,6 +3,7 @@
 mod gpu;
 mod history;
 mod history_window;
+mod lang;
 mod net;
 mod settings;
 mod startup;
@@ -12,6 +13,7 @@ mod units;
 mod view;
 
 use history::History;
+use lang::{t, tw};
 use net::{Meter, Traffic};
 use settings::Settings;
 use std::{cell::RefCell, path::PathBuf, sync::OnceLock, time::{Duration, Instant}};
@@ -115,7 +117,7 @@ impl App {
         if let Some(reader) = &self.gpu {
             let gpu = reader.now();
             let cell = |label, value: Option<String>, widest| Cell { label, value: value.unwrap_or("-".into()), widest };
-            columns.push([cell("GPU: ", gpu.map(|g| format!("{} %", g.percent)), "100 %"), cell("Suhu: ", gpu.map(|g| format!("{} °C", g.celsius)), "100 °C")]);
+            columns.push([cell("GPU: ", gpu.map(|g| format!("{} %", g.percent)), "100 %"), cell(t("Temp: ", "Suhu: "), gpu.map(|g| format!("{} °C", g.celsius)), "100 °C")]);
         }
         columns
     }
@@ -123,12 +125,12 @@ impl App {
     fn tip(&self) -> String {
         let today = self.history.on(system::today());
         let mut text = format!(
-            "Upload: {}\nDownload: {}\nHari ini: ↑ {}  ↓ {}\nCPU: {} %\nRAM: {} / {} ({} %)",
-            units::speed(self.speed.up), units::speed(self.speed.down), units::size(today.up), units::size(today.down),
+            "Upload: {}\nDownload: {}\n{}: ↑ {}  ↓ {}\nCPU: {} %\nRAM: {} / {} ({} %)",
+            units::speed(self.speed.up), units::speed(self.speed.down), t("Today", "Hari ini"), units::size(today.up), units::size(today.down),
             self.cpu_now, units::size(self.memory.used), units::size(self.memory.total), self.memory.percent,
         );
         if let Some(g) = self.gpu.as_ref().and_then(|r| r.now()) { text += &format!("\nGPU: {} %, {} °C", g.percent, g.celsius); }
-        if self.unsaved { text += "\nBelum tersimpan: folder data tidak bisa ditulis."; }
+        if self.unsaved { text += t("\nNot saved: the data folder cannot be written.", "\nBelum tersimpan: folder data tidak bisa ditulis."); }
         text
     }
 
@@ -248,26 +250,26 @@ fn show_menu(main: HWND) -> Result<()> {
     let check = |on| if on { MF_CHECKED } else { MF_UNCHECKED };
     let picked = unsafe {
         let list = CreatePopupMenu()?;
-        AppendMenuW(list, check(settings.adapter.is_none()), MENU_ALL_ADAPTERS, w!("Otomatis (semua adaptor fisik)"))?;
+        AppendMenuW(list, check(settings.adapter.is_none()), MENU_ALL_ADAPTERS, &tw("Automatic (all physical adapters)", "Otomatis (semua adaptor fisik)"))?;
         AppendMenuW(list, MF_SEPARATOR, 0, None)?;
         for (i, a) in adapters.iter().enumerate() {
-            let name = a.name.replace('&', "&&") + if a.connected { "" } else { " (tidak tersambung)" };
+            let name = a.name.replace('&', "&&") + if a.connected { "" } else { t(" (not connected)", " (tidak tersambung)") };
             AppendMenuW(list, check(settings.adapter.as_ref() == Some(&a.id)), MENU_ADAPTER + i, &HSTRING::from(name))?;
         }
         let menu = CreatePopupMenu()?;
-        AppendMenuW(menu, MF_STRING, MENU_HISTORY, w!("Riwayat trafik"))?;
-        AppendMenuW(menu, MF_POPUP, list.0 as usize, w!("Adaptor jaringan"))?;
+        AppendMenuW(menu, MF_STRING, MENU_HISTORY, &tw("Traffic history", "Riwayat trafik"))?;
+        AppendMenuW(menu, MF_POPUP, list.0 as usize, &tw("Network adapter", "Adaptor jaringan"))?;
         AppendMenuW(menu, MF_SEPARATOR, 0, None)?;
-        AppendMenuW(menu, check(!settings.floating), MENU_TASKBAR, w!("Tampil di taskbar"))?;
-        AppendMenuW(menu, check(settings.floating), MENU_FLOATING, w!("Tampil sebagai jendela melayang"))?;
-        AppendMenuW(menu, check(settings.show_load), MENU_LOAD, w!("Tampilkan CPU dan RAM"))?;
-        if settings.show_gpu || gpu::available() { AppendMenuW(menu, check(settings.show_gpu), MENU_GPU, w!("Tampilkan GPU NVIDIA dan suhunya"))?; }
+        AppendMenuW(menu, check(!settings.floating), MENU_TASKBAR, &tw("Show in the taskbar", "Tampil di taskbar"))?;
+        AppendMenuW(menu, check(settings.floating), MENU_FLOATING, &tw("Show as a floating window", "Tampil sebagai jendela melayang"))?;
+        AppendMenuW(menu, check(settings.show_load), MENU_LOAD, &tw("Show CPU and RAM", "Tampilkan CPU dan RAM"))?;
+        if settings.show_gpu || gpu::available() { AppendMenuW(menu, check(settings.show_gpu), MENU_GPU, &tw("Show NVIDIA GPU and temperature", "Tampilkan GPU NVIDIA dan suhunya"))?; }
         AppendMenuW(menu, MF_SEPARATOR, 0, None)?;
-        if original_history().is_some() { AppendMenuW(menu, MF_STRING, MENU_IMPORT, w!("Ambil riwayat dari TrafficMonitor"))?; }
-        AppendMenuW(menu, check(startup), MENU_STARTUP, w!("Nyala bareng Windows"))?;
+        if original_history().is_some() { AppendMenuW(menu, MF_STRING, MENU_IMPORT, &tw("Import history from TrafficMonitor", "Ambil riwayat dari TrafficMonitor"))?; }
+        AppendMenuW(menu, check(startup), MENU_STARTUP, &tw("Start with Windows", "Nyala bareng Windows"))?;
         AppendMenuW(menu, MF_STRING, MENU_TASK_MANAGER, w!("Task Manager"))?;
         AppendMenuW(menu, MF_SEPARATOR, 0, None)?;
-        AppendMenuW(menu, MF_STRING, MENU_QUIT, w!("Tutup Traffic Monitor"))?;
+        AppendMenuW(menu, MF_STRING, MENU_QUIT, &tw("Close Traffic Monitor", "Tutup Traffic Monitor"))?;
         let mut p = POINT::default();
         let _ = GetCursorPos(&mut p);
         let _ = SetForegroundWindow(main); // otherwise the menu does not close on an outside click
@@ -282,7 +284,7 @@ fn show_menu(main: HWND) -> Result<()> {
         MENU_TASKBAR => { with(|a| a.change(|s| s.floating = false)); }
         MENU_FLOATING => { with(|a| a.change(|s| s.floating = true)); }
         MENU_ALL_ADAPTERS => { with(|a| a.change(|s| s.adapter = None)); }
-        MENU_STARTUP => if !startup::set(!startup) { say("Pengaturan nyala bareng Windows tidak bisa diubah.", MB_ICONWARNING); },
+        MENU_STARTUP => if !startup::set(!startup) { say(t("Starting with Windows could not be changed.", "Pengaturan nyala bareng Windows tidak bisa diubah."), MB_ICONWARNING); },
         MENU_TASK_MANAGER => { unsafe { ShellExecuteW(None, w!("open"), w!("taskmgr.exe"), None, None, SW_SHOWNORMAL) }; }
         MENU_IMPORT => import(),
         MENU_QUIT => unsafe { DestroyWindow(main)? },
@@ -296,15 +298,15 @@ fn show_menu(main: HWND) -> Result<()> {
 
 fn import() {
     let Some(text) = original_history().and_then(|f| std::fs::read(f).ok()) else {
-        return say("Riwayat TrafficMonitor tidak bisa dibaca.", MB_ICONWARNING);
+        return say(t("The history of TrafficMonitor could not be read.", "Riwayat TrafficMonitor tidak bisa dibaca."), MB_ICONWARNING);
     };
     let Some((changed, unsaved)) = with(|a| {
         let changed = a.history.import(&String::from_utf8_lossy(&text));
         a.save_history();
         (changed, a.unsaved)
     }) else { return };
-    if unsaved { return say("Riwayat terbaca, tapi belum tersimpan karena folder data tidak bisa ditulis.", MB_ICONWARNING); }
-    say(&format!("{changed} hari diambil dari TrafficMonitor. Data aslinya tidak diubah."), MB_ICONINFORMATION);
+    if unsaved { return say(t("The history was read but not saved, because the data folder cannot be written.", "Riwayat terbaca, tapi belum tersimpan karena folder data tidak bisa ditulis."), MB_ICONWARNING); }
+    say(&format!("{changed} {}", t("days imported from TrafficMonitor. The original data was not changed.", "hari diambil dari TrafficMonitor. Data aslinya tidak diubah.")), MB_ICONINFORMATION);
 }
 
 // ---- windows ----
@@ -377,7 +379,7 @@ fn main() -> Result<()> {
         let (history, settings) = match loaded {
             Ok(l) => l,
             Err(e) => {
-                say(&format!("Riwayat di folder data tidak bisa dibaca, jadi aplikasi tidak dibuka supaya isinya tidak tertimpa.\n\n{e}"), MB_ICONERROR);
+                say(&format!("{}\n\n{e}", t("The history in the data folder cannot be read. The app was not opened, so that nothing gets overwritten.", "Riwayat di folder data tidak bisa dibaca, jadi aplikasi tidak dibuka supaya isinya tidak tertimpa.")), MB_ICONERROR);
                 return Ok(());
             }
         };

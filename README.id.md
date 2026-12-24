@@ -4,9 +4,11 @@ Kecepatan internet di taskbar Windows, dengan riwayat trafik per hari. Satu file
 
 **[Download](https://github.com/muhakbarcom/traffic-monitor/releases/latest/download/traffic-monitor.exe)** · [Halaman web](https://muhakbarcom.github.io/traffic-monitor/id/) · [English](README.md)
 
-![Jendela riwayat dengan data contoh](docs/history.png)
+![Jendela riwayat dengan data contoh](docs/id/history.png)
 
 Terinspirasi dari [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) (C++), ditulis ulang dari nol.
+
+Tersedia dalam bahasa Indonesia dan Inggris, mengikuti bahasa tampilan Windows. Di Windows berbahasa lain, yang tampil bahasa Inggris.
 
 Dites di Windows 10 64-bit dengan taskbar mendatar. Kode untuk Windows 11 ada, tapi belum dites.
 
@@ -50,4 +52,4 @@ Naikkan `version` di `Cargo.toml`, jalankan `cargo build` supaya `Cargo.lock` ik
 
 ## Isi kode
 
-Di `src`: `main.rs` aplikasi, tray, dan menu, `view.rs` jendela angka, `taskbar.rs` tempat di taskbar, `net.rs` penghitung trafik, `history.rs` riwayat, `history_window.rs` jendela riwayat, `gpu.rs` GPU, `system.rs` CPU, RAM, dan tema, `settings.rs` pilihan, `startup.rs` nyala bareng Windows, `units.rs` satuan.
+Di `src`: `main.rs` aplikasi, tray, dan menu, `view.rs` jendela angka, `taskbar.rs` tempat di taskbar, `net.rs` penghitung trafik, `history.rs` riwayat, `history_window.rs` jendela riwayat, `gpu.rs` GPU, `system.rs` CPU, RAM, dan tema, `settings.rs` pilihan, `startup.rs` nyala bareng Windows, `units.rs` satuan, `lang.rs` bahasa.

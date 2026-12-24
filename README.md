@@ -8,7 +8,9 @@ Internet speed in the Windows taskbar, with traffic history per day. One small e
 
 Inspired by [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) (C++), rewritten from scratch.
 
-Tested on 64-bit Windows 10 with a horizontal taskbar. There is code for Windows 11, but it is untested. The app itself is in Indonesian for now; see [Menu](#menu) for what each item means.
+In English and Indonesian, following the display language of Windows. Every other language gets English.
+
+Tested on 64-bit Windows 10 with a horizontal taskbar. There is code for Windows 11, but it is untested.
 
 ## Install
 
@@ -18,22 +20,13 @@ Put `traffic-monitor.exe` in its own folder and run it. History and options are 
 
 - Hover over the numbers: today's traffic, CPU, and RAM.
 - Double-click them, or click the tray icon: history by day, month, and year.
-- Right-click the numbers or the tray icon: the menu.
-
-## Menu
-
-| In the app | Meaning |
-| --- | --- |
-| **Riwayat trafik** | Traffic history. |
-| **Adaptor jaringan** | Network adapter. *Otomatis* adds up all physical adapters. VPN and virtual machine traffic already passes through those, so it is not counted twice. |
-| **Tampil di taskbar** | Show in the taskbar. |
-| **Tampil sebagai jendela melayang** | Show as a floating window. You can drag it, and it hides while an app is full screen. Use this if the taskbar is hidden or stands on the side of the screen. |
-| **Tampilkan CPU dan RAM** | Show CPU and RAM. |
-| **Tampilkan GPU NVIDIA dan suhunya** | Show NVIDIA GPU usage and temperature (*Suhu*). Only there if the NVIDIA driver is installed, and reads the first card. On a laptop, the GPU cannot sleep while this is on. |
-| **Ambil riwayat dari TrafficMonitor** | Import history from the original TrafficMonitor, if it is there. Where both have a day the larger numbers win, so repeating it is safe. The original data is not changed. |
-| **Nyala bareng Windows** | Start with Windows. Off by default. If you move the exe, turn it on again from the new place. |
-| **Task Manager** | Open Task Manager. |
-| **Tutup Traffic Monitor** | Close the app. |
+- Right-click the numbers or the tray icon: all options.
+  - **Network adapter**: Automatic adds up all physical adapters. VPN and virtual machine traffic already passes through those, so it is not counted twice.
+  - **Show in the taskbar** or **as a floating window**: you can drag the floating one, and it hides while an app is full screen. Use it if the taskbar is hidden or stands on the side of the screen.
+  - **Show CPU and RAM**.
+  - **Show NVIDIA GPU and temperature**: only there if the NVIDIA driver is installed, and reads the first card. On a laptop, the GPU cannot sleep while this is on.
+  - **Import history from TrafficMonitor**: copies the history of the original app. Where both have a day the larger numbers win, so repeating it is safe. The original data is not changed.
+  - **Start with Windows**: off by default. If you move the exe, turn it on again from the new place.
 
 It can run next to the original TrafficMonitor, with a small empty space between them.
 
@@ -59,4 +52,4 @@ Raise `version` in `Cargo.toml`, run `cargo build` so `Cargo.lock` follows, comm
 
 ## Code
 
-In `src`: `main.rs` app, tray, and menu, `view.rs` the numbers, `taskbar.rs` the place in the taskbar, `net.rs` traffic counter, `history.rs` history, `history_window.rs` history window, `gpu.rs` GPU, `system.rs` CPU, RAM, and theme, `settings.rs` options, `startup.rs` starting with Windows, `units.rs` units.
+In `src`: `main.rs` app, tray, and menu, `view.rs` the numbers, `taskbar.rs` the place in the taskbar, `net.rs` traffic counter, `history.rs` history, `history_window.rs` history window, `gpu.rs` GPU, `system.rs` CPU, RAM, and theme, `settings.rs` options, `startup.rs` starting with Windows, `units.rs` units, `lang.rs` languages.

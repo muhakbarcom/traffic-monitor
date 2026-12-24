@@ -1,13 +1,14 @@
 //! The window with traffic per day, month, and year.
-use crate::{history::Period, units, with};
+use crate::{history::Period, lang::{t, tw}, units, with};
 use windows::{core::*, Win32::{Foundation::*, Graphics::Gdi::*, System::LibraryLoader::GetModuleHandleW, UI::{Controls::*, HiDpi::*, WindowsAndMessaging::*}}};
 
 const CLASS: PCWSTR = w!("TrafficMonitorRustHistory");
 const TABS: i32 = 1;
 const LIST: i32 = 2;
 const TOTAL: i32 = 3;
-const PERIODS: [(PCWSTR, Period); 3] = [(w!("Harian"), Period::Day), (w!("Bulanan"), Period::Month), (w!("Tahunan"), Period::Year)];
-const COLUMNS: [PCWSTR; 4] = [w!("Tanggal"), w!("Upload"), w!("Download"), w!("Total")];
+/// In English and Indonesian.
+const PERIODS: [(&str, &str, Period); 3] = [("Daily", "Harian", Period::Day), ("Monthly", "Bulanan", Period::Month), ("Yearly", "Tahunan", Period::Year)];
+const COLUMNS: [(&str, &str); 4] = [("Date", "Tanggal"), ("Upload", "Upload"), ("Download", "Download"), ("Total", "Total")];
 
 fn send(h: HWND, message: u32, w: usize, l: isize) -> isize { unsafe { SendMessageW(h, message, Some(WPARAM(w)), Some(LPARAM(l))) }.0 }
 
@@ -27,7 +28,7 @@ pub fn open() -> Result<()> {
             lpfnWndProc: Some(proc), hInstance: inst, lpszClassName: CLASS, hCursor: LoadCursorW(None, IDC_ARROW)?,
             hbrBackground: HBRUSH((COLOR_WINDOW.0 + 1) as usize as *mut _), ..Default::default()
         });
-        let hwnd = CreateWindowExW(WINDOW_EX_STYLE(0), CLASS, w!("Riwayat trafik"), WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, 0, 0, None, None, Some(inst), None)?;
+        let hwnd = CreateWindowExW(WINDOW_EX_STYLE(0), CLASS, &tw("Traffic history", "Riwayat trafik"), WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, 0, 0, None, None, Some(inst), None)?;
         let dpi = GetDpiForWindow(hwnd) as i32;
         SetWindowPos(hwnd, None, 0, 0, 480 * dpi / 96, 560 * dpi / 96, SWP_NOMOVE | SWP_NOZORDER)?;
         let _ = ShowWindow(hwnd, SW_SHOW);
@@ -54,13 +55,15 @@ fn create(h: HWND) -> Result<()> {
         let tabs = child(WC_TABCONTROLW, WS_TABSTOP.0, TABS)?;
         let list = child(WC_LISTVIEWW, WS_TABSTOP.0 | LVS_REPORT | LVS_SINGLESEL | LVS_NOSORTHEADER, LIST)?;
         child(w!("STATIC"), 0, TOTAL)?;
-        for (i, (name, _)) in PERIODS.iter().enumerate() {
-            let item = TCITEMW { mask: TCIF_TEXT, pszText: PWSTR(name.0.cast_mut()), ..Default::default() };
+        for (i, &(english, indonesian, _)) in PERIODS.iter().enumerate() {
+            let name = tw(english, indonesian);
+            let item = TCITEMW { mask: TCIF_TEXT, pszText: PWSTR(name.as_ptr().cast_mut()), ..Default::default() };
             send(tabs, TCM_INSERTITEMW, i, &raw const item as isize);
         }
-        for (i, name) in COLUMNS.iter().enumerate() {
+        for (i, &(english, indonesian)) in COLUMNS.iter().enumerate() {
+            let name = tw(english, indonesian);
             let fmt = if i == 0 { LVCFMT_LEFT } else { LVCFMT_RIGHT };
-            let column = LVCOLUMNW { mask: LVCF_TEXT | LVCF_FMT | LVCF_WIDTH, fmt, cx: 100, pszText: PWSTR(name.0.cast_mut()), ..Default::default() };
+            let column = LVCOLUMNW { mask: LVCF_TEXT | LVCF_FMT | LVCF_WIDTH, fmt, cx: 100, pszText: PWSTR(name.as_ptr().cast_mut()), ..Default::default() };
             send(list, LVM_INSERTCOLUMNW, i, &raw const column as isize);
         }
         let style = (LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER) as usize;
@@ -90,7 +93,7 @@ fn drop_font(h: HWND) {
 
 fn fill(h: HWND) {
     let (Ok(tabs), Ok(list), Ok(total)) = (unsafe { (GetDlgItem(Some(h), TABS), GetDlgItem(Some(h), LIST), GetDlgItem(Some(h), TOTAL)) }) else { return };
-    let period = PERIODS.get(send(tabs, TCM_GETCURSEL, 0, 0) as usize).map_or(Period::Day, |p| p.1);
+    let period = PERIODS.get(send(tabs, TCM_GETCURSEL, 0, 0) as usize).map_or(Period::Day, |p| p.2);
     let Some((rows, sum)) = with(|a| (a.history.by(period), a.history.total())) else { return };
     send(list, WM_SETREDRAW, 0, 0);
     send(list, LVM_DELETEALLITEMS, 0, 0);
@@ -102,7 +105,7 @@ fn fill(h: HWND) {
         }
     }
     send(list, WM_SETREDRAW, 1, 0);
-    let text = format!("Semua: upload {}, download {}, total {}", units::size(sum.up), units::size(sum.down), units::size(sum.up + sum.down));
+    let text = format!("{}: upload {}, download {}, total {}", t("All", "Semua"), units::size(sum.up), units::size(sum.down), units::size(sum.up + sum.down));
     let _ = unsafe { SetWindowTextW(total, &HSTRING::from(text)) };
 }
 

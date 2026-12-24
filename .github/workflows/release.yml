@@ -29,4 +29,4 @@ jobs:
           sha256sum traffic-monitor.exe > traffic-monitor.exe.sha256
           gh release create "$GITHUB_REF_NAME" traffic-monitor.exe traffic-monitor.exe.sha256 \
             --repo "$GITHUB_REPOSITORY" --title "Traffic Monitor $GITHUB_REF_NAME" \
-            --notes "Taruh traffic-monitor.exe di folder tersendiri, lalu jalankan. Khusus Windows 64-bit."
+            --notes "Put traffic-monitor.exe in its own folder and run it. For 64-bit Windows only."
